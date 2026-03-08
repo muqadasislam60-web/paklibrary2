@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pak Library | Premium Digital Repository</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Basics -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <div class="logo-container" onclick="app.navigate('home')">
+                <i class="fa-solid fa-book-open-reader logo-icon"></i>
+                <span class="logo-text">Pak <span class="text-primary">Library</span></span>
+            </div>
+            
+            <div class="search-bar-container desktop-only">
+                <input type="text" id="globalSearch" placeholder="Search books, authors, categories...">
+                <button aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#" onclick="app.navigate('home')">Home</a></li>
+                <li><a href="#" onclick="app.navigate('browse')">Browse</a></li>
+                <li id="nav-login" class="nav-item-auth"><a href="#" onclick="app.navigate('login')" class="btn-outline">Log in</a></li>
+                <li id="nav-signup" class="nav-item-auth"><a href="#" onclick="app.navigate('signup')" class="btn-primary">Sign up</a></li>
+                <li id="nav-dashboard" class="nav-item-user hidden"><a href="#" onclick="app.navigate('dashboard')">Dashboard</a></li>
+                <li id="nav-admin" class="nav-item-admin hidden"><a href="#" onclick="app.navigate('admin')">Admin</a></li>
+                <li id="nav-logout" class="nav-item-user hidden"><a href="#" onclick="app.logout()" class="btn-outline">Logout</a></li>
+            </ul>
+            
+            <button class="mobile-menu-toggle" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area where SPA Views will be injected / toggled -->
+    <main id="app-content">
+        
+        <!-- ================= HOME VIEW ================= -->
+        <section id="view-home" class="spa-view active">
+            <!-- Hero Section -->
+            <header class="hero">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title">Discover the World of <br><span class="text-primary">Endless Knowledge</span></h1>
+                    <p class="hero-subtitle">Access thousands of premium titles, academic journals, and literary masterpieces from around the globe.</p>
+                    <div class="hero-cta">
+                        <button class="btn-primary btn-lg" onclick="app.navigate('browse')">Explore Library <i class="fa-solid fa-arrow-right"></i></button>
+                        <button class="btn-outline btn-lg text-white border-white" onclick="app.navigate('signup')">Join Now</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Categories Section -->
+            <section class="section categories-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Explore <span class="text-primary">Categories</span></h2>
+                        <p>Find specialized collections curated for your interests.</p>
+                    </div>
+                    <div class="categories-grid" id="categoriesGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Books Section -->
+            <section class="section featured-section bg-light">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Featured <span class="text-primary">Collections</span></h2>
+                        <button class="btn-text" onclick="app.navigate('browse')">View All <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    <div class="books-grid" id="featuredBooksGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+        </section>
+
+
+        <!-- ================= BROWSE VIEW ================= -->
+        <section id="view-browse" class="spa-view page-layout">
+            <div class="container">
+                <div class="page-header">
+                    <h2>Browse <span class="text-primary">Library</span></h2>
+                    
+                    <div class="browse-controls">
+                        <div class="browse-search">
+                            <input type="text" id="browseSearchInput" placeholder="Search by title or author...">
+                        </div>
+                        <div class="browse-filter">
+                            <select id="browseCategoryFilter">
+                                <option value="all">All Categories</option>
+                                <option value="Islamic">Islamic</option>
+                                <option value="Urdu Novels">Urdu Novels</option>
+                                <option value="English Literature">English Literature</option>
+                                <option value="Academic">Academic</option>
+                                <option value="Kids Books">Kids Books</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="books-grid" id="browseBooksGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= BOOK DETAILS VIEW ================= -->
+        <section id="view-book-details" class="spa-view page-layout">
+            <div class="container">
+                <button class="btn-text" onclick="app.navigate('browse')" style="margin-bottom: 2rem;"><i class="fa-solid fa-arrow-left"></i> Back to Browse</button>
+                <div class="book-details-container" id="bookDetailsContainer">
+                    <!-- Populated by JS -->
+                </div>
+                
+                <div class="book-reviews-section mt-5">
+                    <h3>Ratings & <span class="text-primary">Reviews</span></h3>
+                    <div id="reviewList" class="reviews-list">
+                        <!-- Populated by JS -->
+                    </div>
+                    
+                    <!-- Review Form (Only visible to logged in users, handled by JS) -->
+                    <div id="reviewFormContainer" class="review-form-container mt-3 hidden">
+                        <h4>Leave a Review</h4>
+                        <form id="reviewForm">
+                            <div class="star-rating-input mb-2" id="starInput">
+                                <i class="fa-regular fa-star" data-val="1"></i>
+                                <i class="fa-regular fa-star" data-val="2"></i>
+                                <i class="fa-regular fa-star" data-val="3"></i>
+                                <i class="fa-regular fa-star" data-val="4"></i>
+                                <i class="fa-regular fa-star" data-val="5"></i>
+                            </div>
+                            <input type="hidden" id="reviewRatingVal" value="0">
+                            <div class="form-group">
+                                <textarea id="reviewText" rows="3" placeholder="Share your thoughts..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">Submit Review</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= LOGIN VIEW ================= -->
+        <section id="view-login" class="spa-view auth-layout">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>Welcome <span class="text-primary">Back</span></h2>
+                        <p>Sign in to access your dashboard and wishlist.</p>
+                    </div>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required placeholder="Enter your password">
+                        </div>
+                        <div class="form-options">
+                            <label class="remember-me"><input type="checkbox"> Remember me</label>
+                            <a href="#" class="text-primary">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn-primary btn-block mt-3">Log In</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="#" onclick="app.navigate('signup')" class="text-primary fw-600">Sign Up</a></p>
+                    </div>
+                    <!-- Mock Admin Creds hint for the user -->
+                    <div class="admin-hint">
+                        <small><strong>Admin Test Login:</strong> admin@paklibrary.com / admin123</small><br>
+                        <small><strong>User Test Login:</strong> user@test.com / user123 (or sign up)</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SIGNUP VIEW ================= -->
+        <section id="view-signup" class="spa-view auth-layout">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>Create an <span class="text-primary">Account</span></h2>
+                        <p>Join Pak Library today to start your reading journey.</p>
+                    </div>
+                    <form id="signupForm">
+                        <div class="form-group">
+                            <label for="signupName">Full Name</label>
+                            <input type="text" id="signupName" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="signupEmail">Email Address</label>
+                            <input type="email" id="signupEmail" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" required placeholder="Create a password">
+                        </div>
+                        <button type="submit" class="btn-primary btn-block mt-3">Create Account</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="#" onclick="app.navigate('login')" class="text-primary fw-600">Log In</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= USER DASHBOARD VIEW ================= -->
+        <section id="view-dashboard" class="spa-view page-layout">
+            <div class="container">
+                <div class="dashboard-header mb-4">
+                    <h2>My <span class="text-primary">Dashboard</span></h2>
+                    <p class="text-muted">Welcome back, <span id="dashboardUserName" class="fw-600">User</span>!</p>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-sidebar">
+                        <ul class="dashboard-nav">
+                            <li class="active" onclick="userDashboard.showTab('wishlist', this)"><i class="fa-solid fa-heart"></i> My Wishlist</li>
+                            <li onclick="userDashboard.showTab('recent', this)"><i class="fa-solid fa-clock-rotate-left"></i> Recently Viewed</li>
+                            <li onclick="userDashboard.showTab('settings', this)"><i class="fa-solid fa-gear"></i> Account Settings</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dashboard-content">
+                        <!-- Dashboard Wishlist -->
+                        <div id="dash-tab-wishlist" class="dash-tab active">
+                            <h3>My Wishlist</h3>
+                            <div class="books-grid" id="userWishlistGrid">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                        
+                        <!-- Dashboard Recent -->
+                        <div id="dash-tab-recent" class="dash-tab hidden">
+                            <h3>Recently Viewed</h3>
+                            <div class="books-grid" id="userRecentGrid">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Settings -->
+                        <div id="dash-tab-settings" class="dash-tab hidden">
+                            <h3>Account Settings</h3>
+                            <p>Profile update functionality coming soon.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= ADMIN DASHBOARD VIEW ================= -->
+        <section id="view-admin" class="spa-view page-layout">
+            <div class="container">
+                <div class="dashboard-header mb-4">
+                    <h2>Admin <span class="text-primary">Dashboard</span></h2>
+                </div>
+                
+                <div class="dashboard-grid admin-layout">
+                    <div class="dashboard-sidebar">
+                        <ul class="dashboard-nav">
+                            <li class="active" onclick="adminDashboard.showTab('manage-books', this)"><i class="fa-solid fa-book"></i> Manage Books</li>
+                            <li onclick="adminDashboard.showTab('add-book', this)"><i class="fa-solid fa-plus"></i> Add New Book</li>
+                            <li onclick="adminDashboard.showTab('users', this)"><i class="fa-solid fa-users"></i> Users</li>
+                            <li onclick="adminDashboard.showTab('stats', this)"><i class="fa-solid fa-chart-line"></i> Statistics</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dashboard-content">
+                        <!-- Admin Manage Books -->
+                        <div id="admin-tab-manage-books" class="dash-tab active">
+                            <h3>Manage Books</h3>
+                            <div class="table-responsive">
+                                <table class="admin-table" id="adminBooksTable">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Cover</th>
+                                            <th>Title</th>
+                                            <th>Author</th>
+                                            <th>Category</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Admin Add Book -->
+                        <div id="admin-tab-add-book" class="dash-tab hidden">
+                            <h3>Add New Book</h3>
+                            <form id="addBookForm" class="admin-form">
+                                <div class="form-row">
+                                    <div class="form-group flex-1">
+                                        <label>Title</label>
+                                        <input type="text" id="addBookTitle" required>
+                                    </div>
+                                    <div class="form-group flex-1">
+                                        <label>Author</label>
+                                        <input type="text" id="addBookAuthor" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group flex-1">
+                                        <label>Category</label>
+                                        <select id="addBookCategory" required>
+                                            <option value="Islamic">Islamic</option>
+                                            <option value="Urdu Novels">Urdu Novels</option>
+                                            <option value="English Literature">English Literature</option>
+                                            <option value="Academic">Academic</option>
+                                            <option value="Kids Books">Kids Books</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group flex-1">
+                                        <label>Cover Image URL</label>
+                                        <input type="url" id="addBookCover" required placeholder="https://example.com/image.jpg">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Short Description</label>
+                                    <textarea id="addBookDesc" rows="4" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>PDF Download URL (Offline Read)</label>
+                                    <input type="url" id="addBookUrl" required placeholder="https://example.com/book.pdf">
+                                </div>
+                                <button type="submit" class="btn-primary mt-3">Add Book to Library</button>
+                            </form>
+                        </div>
+                        
+                        <!-- Admin Stats -->
+                        <div id="admin-tab-stats" class="dash-tab hidden">
+                            <h3>Platform Statistics</h3>
+                            <div class="stats-grid mt-4">
+                                <div class="stat-card">
+                                    <i class="fa-solid fa-book"></i>
+                                    <div class="stat-info">
+                                        <h4 id="statTotalBooks">0</h4>
+                                        <p>Total Books</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fa-solid fa-users"></i>
+                                    <div class="stat-info">
+                                        <h4 id="statTotalUsers">0</h4>
+                                        <p>Registered Users</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="logo-container">
+                    <i class="fa-solid fa-book-open-reader logo-icon"></i>
+                    <span class="logo-text">Pak <span class="text-primary">Library</span></span>
+                </div>
+                <p>The premium destination for digital learning, literature, and academic resources.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" onclick="app.navigate('home')">Home</a></li>
+                    <li><a href="#" onclick="app.navigate('browse')">Browse Books</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#" onclick="app.navigate('browse', {category: 'Islamic'})">Islamic</a></li>
+                    <li><a href="#" onclick="app.navigate('browse', {category: 'Urdu Novels'})">Urdu Novels</a></li>
+                    <li><a href="#" onclick="app.navigate('browse', {category: 'English Literature'})">English Literature</a></li>
+                    <li><a href="#" onclick="app.navigate('browse', {category: 'Academic'})">Academic</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Pak Library. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
